@@ -1,29 +1,28 @@
-import { useState } from "react";
+import { useState } from 'react'
 
 const base =
-  "inline-flex items-center justify-center rounded-xl border text-sm font-semibold shadow-sm focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed";
+  'inline-flex items-center justify-center rounded-xl border text-sm font-semibold shadow-sm focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed'
 
 export default function Boton() {
-  const [variant, setVariant] = useState("primario");
-  const [size, setSize] = useState("md");
-  const [disabled, setDisabled] = useState(false);
+  const [variant, setVariant] = useState('primario')
+  const [size, setSize] = useState('md')
+  const [disabled, setDisabled] = useState(false)
 
   const variants = {
     primario:
-      "bg-swearMono-700 hover:bg-swearMono-800 text-white border-swearMono-800",
+      'bg-swearMono-700 hover:bg-swearMono-800 text-white border-swearMono-800',
     secundario:
-      "bg-white hover:bg-swearInk-50 text-swearInk-800 border-swearInk-300",
+      'bg-white hover:bg-swearInk-50 text-swearInk-800 border-swearInk-300',
     fantasma:
-      "bg-transparent hover:bg-swearInk-100 text-swearInk-800 border-transparent",
-    peligro:
-      "bg-danger hover:bg-danger/90 text-white border-danger/80",
-  };
+      'bg-transparent hover:bg-swearInk-100 text-swearInk-800 border-transparent',
+    peligro: 'bg-danger hover:bg-danger/90 text-white border-danger/80',
+  }
 
   const sizes = {
-    sm: "h-8 px-3",
-    md: "h-10 px-4",
-    lg: "h-12 px-6",
-  };
+    sm: 'h-8 px-3',
+    md: 'h-10 px-4',
+    lg: 'h-12 px-6',
+  }
 
   return (
     <div className="space-y-6">
@@ -40,9 +39,7 @@ export default function Boton() {
             </option>
           ))}
         </select>
-        <label className="text-sm text-swearInk-500 ml-4">
-          Tamaño
-        </label>
+        <label className="text-sm text-swearInk-500 ml-4">Tamaño</label>
         <select
           className="px-2 py-1 border rounded-md"
           value={size}
@@ -54,7 +51,9 @@ export default function Boton() {
             </option>
           ))}
         </select>
-        <label className="text-sm text-swearInk-500 ml-4 flex items-center gap-2">
+        <label
+          className="text-sm text-swearInk-500 ml-4 flex items-center gap-2"
+        >
           <input
             type="checkbox"
             checked={disabled}
@@ -91,5 +90,5 @@ export default function Boton() {
         </button>
       </div>
     </div>
-  );
+  )
 }

@@ -1,7 +1,7 @@
 const itemBase =
-  "flex items-center justify-between w-full px-3 py-2 rounded-lg hover:bg-swearInk-800 transition";
+  'flex items-center justify-between w-full px-3 py-2 rounded-lg hover:bg-swearInk-800 transition'
 const subItem =
-  "block w-full text-left px-3 py-2 rounded-md hover:bg-swearInk-800";
+  'block w-full text-left px-3 py-2 rounded-md hover:bg-swearInk-800'
 
 export default function Sidebar({
   collapsed,
@@ -13,26 +13,25 @@ export default function Sidebar({
 }) {
   return (
     <div
-      className={`relative h-full w-full p-3 transition-[width] duration-200`}
+      className={'relative h-full w-full p-3 transition-[width] duration-200'}
     >
       {/* Pestaña tipo archivero para colapsar/expandir */}
       <button
         onClick={() => setCollapsed((v) => !v)}
-        className="absolute top-1/2 right-0 -translate-y-1/2 w-7 py-3 rounded-l-2xl border border-white/20 bg-swearInk-900 text-swearInk-100 shadow hover:bg-swearInk-800 z-20"
-        title={collapsed ? "Expandir" : "Colapsar"}
-        aria-label={
-          collapsed ? "Expandir sidebar" : "Colapsar sidebar"
-        }
+        className="absolute top-1/2 right-0 -translate-y-1/2 w-7 py-3
+          rounded-l-2xl border border-white/20 bg-swearInk-900 text-swearInk-100
+          shadow hover:bg-swearInk-800 z-20"
+        title={collapsed ? 'Expandir' : 'Colapsar'}
+        aria-label={collapsed ? 'Expandir sidebar' : 'Colapsar sidebar'}
       >
-        {collapsed ? "⟩" : "⟨"}
+        {collapsed ? '⟩' : '⟨'}
       </button>
 
       {/* Etiqueta de sección */}
       <div className="flex items-center justify-between mb-3">
         <span
-          className={`text-xs uppercase tracking-wider text-swearInk-400 ${
-            collapsed ? "opacity-0 pointer-events-none" : ""
-          }`}
+          className={`text-xs uppercase tracking-wider text-swearInk-400
+            ${collapsed ? 'opacity-0 pointer-events-none' : ''}`}
         >
           Navegación
         </span>
@@ -46,34 +45,30 @@ export default function Sidebar({
         >
           <span className="flex items-center gap-2">
             <span className="inline-block w-2 h-2 rounded-full bg-swearMono-500"></span>
-            {!collapsed && (
-              <span className="font-semibold">Componentes</span>
-            )}
+            {!collapsed && <span className="font-semibold">Componentes</span>}
           </span>
           {!collapsed && (
             <span className="text-swearInk-400">
-              {openDropdown ? "▾" : "▸"}
+              {openDropdown ? '▾' : '▸'}
             </span>
           )}
         </button>
 
         {/* Submenús */}
         <div
-          className={`${
-            openDropdown && !collapsed
-              ? "grid-rows-[1fr]"
-              : "grid-rows-[0fr]"
-          } grid transition-all duration-200`}
+          className={`${openDropdown && !collapsed ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'}
+            grid transition-all duration-200`}
         >
           <div className="overflow-hidden">
             <ul className="mt-1 space-y-1 pl-2">
-              {["Boton", "Tabla", "Card"].map((name) => (
+              {['Boton', 'Tabla', 'Card'].map((name) => (
                 <li key={name}>
                   <button
                     className={`${subItem} ${
                       selected === name
-                        ? "bg-swearMono-700/20 border border-swearMono-700 text-white"
-                        : "text-swearInk-200 border border-transparent"
+                        ? `bg-swearMono-700/20 border border-swearMono-700
+                          text-white`
+                        : 'text-swearInk-200 border border-transparent'
                     }`}
                     onClick={() => onSelect(name)}
                   >
@@ -88,5 +83,5 @@ export default function Sidebar({
 
       {/* Más grupos si los necesitas */}
     </div>
-  );
+  )
 }
